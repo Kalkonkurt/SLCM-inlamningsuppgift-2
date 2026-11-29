@@ -1,7 +1,7 @@
 import './App.css';
 import { useState, useEffect } from 'react';
-import Button from './components/Button';
 import { logInfo, logError } from './logger';
+import { recordCreated } from './monitoring';
 import SpellForm from './components/SpellForm';
 import {
 	STATUS_IN_PROGRESS,
@@ -12,15 +12,22 @@ import {
 	countCompletedSpells
 } from './spellLogic';
 
+import Button from './components/Button';
+import MonitoringPanel from './components/MonitoringPanel';
+
+function loadTasks() {
+	try {
+		return JSON.parse(localStorage.getItem('tasks')) ?? [];
+	} catch (error) {
+		logError('Failed to load tasks', error);
+		return [];
+	}
+}
+
+const initialTasks = loadTasks();
+
 function App() {
-	const [tasks, setTasks] = useState(() => {
-		try {
-			return JSON.parse(localStorage.getItem('tasks')) ?? [];
-		} catch (error) {
-			logError('Failed to load tasks', error);
-			return [];
-		}
-	});
+	const [tasks, setTasks] = useState(initialTasks);
 
 	useEffect(() => {
 		try {
@@ -33,6 +40,7 @@ function App() {
 	function handleAdd(spell) {
 		setTasks((prev) => addSpell(prev, spell));
 		logInfo(`Task created: "${spell.title}"`);
+		recordCreated();
 	}
 
 	function handleComplete(id) {
@@ -102,6 +110,7 @@ function App() {
 						<h3>Add a new spell:</h3>
 						<SpellForm onAdd={handleAdd} />
 						<h3>Magical diagnostics</h3>
+						<MonitoringPanel />
 						<h3>Magical disturbances</h3>
 					</section>
 				</div>

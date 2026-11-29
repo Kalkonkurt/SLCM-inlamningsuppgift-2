@@ -18,7 +18,7 @@ function SpellForm({ onAdd }) {
 	return (
 		<form className="formWrapper" onSubmit={handleSubmit}>
 			<label>
-				Name of the spell
+				<strong>Name of the spell</strong>
 				<input
 					id="spell-title"
 					name="title"
@@ -29,7 +29,7 @@ function SpellForm({ onAdd }) {
 				/>
 			</label>
 			<label>
-				Description
+				<strong>Description</strong>
 				<textarea
 					id="spell-description"
 					name="description"

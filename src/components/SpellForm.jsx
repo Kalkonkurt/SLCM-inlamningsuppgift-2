@@ -17,18 +17,27 @@ function SpellForm({ onAdd }) {
 
 	return (
 		<form className="formWrapper" onSubmit={handleSubmit}>
-			<input
-				required
-				type="text"
-				value={title}
-				onChange={(e) => setTitle(e.target.value)}
-				placeholder="Name of the spell"
-			/>
-			<textarea
-				value={description}
-				onChange={(e) => setDescription(e.target.value)}
-				placeholder="Describe the spell..."
-			/>
+			<label>
+				Name of the spell
+				<input
+					id="spell-title"
+					name="title"
+					required
+					type="text"
+					value={title}
+					onChange={(e) => setTitle(e.target.value)}
+				/>
+			</label>
+			<label>
+				Description
+				<textarea
+					id="spell-description"
+					name="description"
+					value={description}
+					onChange={(e) => setDescription(e.target.value)}
+					placeholder="Describe the spell..."
+				/>
+			</label>
 
 			<Button type="submit">Learn</Button>
 		</form>

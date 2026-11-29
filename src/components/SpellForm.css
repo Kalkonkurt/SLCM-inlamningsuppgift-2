@@ -4,6 +4,11 @@
 	gap: 1rem;
 }
 
+.formWrapper label {
+	display: flex;
+	flex-direction: column;
+}
+
 textarea {
 	width: 50%;
 	min-height: 6rem;

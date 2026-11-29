@@ -1,7 +1,8 @@
 import './App.css';
 import { useState, useEffect } from 'react';
-import SpellForm from './components/SpellForm';
 import Button from './components/Button';
+import { logInfo, logError } from './logger';
+import SpellForm from './components/SpellForm';
 import {
 	STATUS_IN_PROGRESS,
 	STATUS_DONE,
@@ -10,28 +11,38 @@ import {
 	deleteSpell,
 	countCompletedSpells
 } from './spellLogic';
+
 function App() {
 	const [tasks, setTasks] = useState(() => {
 		try {
 			return JSON.parse(localStorage.getItem('tasks')) ?? [];
-		} catch {
+		} catch (error) {
+			logError('Failed to load tasks', error);
 			return [];
 		}
 	});
 
 	useEffect(() => {
-		localStorage.setItem('tasks', JSON.stringify(tasks));
+		try {
+			localStorage.setItem('tasks', JSON.stringify(tasks));
+		} catch (error) {
+			logError('Failed to save tasks', error);
+		}
 	}, [tasks]);
 
 	function handleAdd(spell) {
 		setTasks((prev) => addSpell(prev, spell));
+		logInfo(`Task created: "${spell.title}"`);
 	}
+
 	function handleComplete(id) {
 		setTasks((prev) => completeSpell(prev, id));
 	}
 
 	function handleDelete(id) {
+		const spell = tasks.find((t) => t.id === id);
 		setTasks((prev) => deleteSpell(prev, id));
+		logInfo(`Task deleted: "${spell?.title}"`);
 	}
 
 	return (

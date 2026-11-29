@@ -2,7 +2,7 @@ export const STATUS_IN_PROGRESS = 'brewing';
 export const STATUS_DONE = 'mastered';
 
 export function addSpell(spells, { title, description }) {
-	if (!title || title.trim()) return spells;
+	if (!title || !title.trim()) return spells;
 	return [
 		...spells,
 		{

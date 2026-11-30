@@ -11,8 +11,9 @@ import {
 	deleteSpell,
 	countCompletedSpells
 } from './spellLogic';
-
+import { saveTasks } from './storage';
 import Button from './components/Button';
+import IncidentPanel from './components/IncidentPanel';
 import MonitoringPanel from './components/MonitoringPanel';
 
 function loadTasks() {
@@ -38,9 +39,17 @@ function App() {
 	}, [tasks]);
 
 	function handleAdd(spell) {
-		setTasks((prev) => addSpell(prev, spell));
+		const updatedTasks = addSpell(tasks, spell);
+		try {
+			saveTasks(updatedTasks);
+		} catch (error) {
+			logError('Failed to save task', error);
+			return false;
+		}
+		setTasks(updatedTasks);
 		logInfo(`Task created: "${spell.title}"`);
 		recordCreated();
+		return true;
 	}
 
 	function handleComplete(id) {
@@ -112,6 +121,7 @@ function App() {
 						<h3>Magical diagnostics</h3>
 						<MonitoringPanel />
 						<h3>Magical disturbances</h3>
+						<IncidentPanel />
 					</section>
 				</div>
 			</>

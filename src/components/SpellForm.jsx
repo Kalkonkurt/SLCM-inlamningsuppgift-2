@@ -5,12 +5,16 @@ import Button from './Button';
 function SpellForm({ onAdd }) {
 	const [title, setTitle] = useState('');
 	const [description, setDescription] = useState('');
+	const [saveFailed, setSaveFailed] = useState(false);
 
 	function handleSubmit(e) {
 		e.preventDefault();
 
 		if (!title.trim()) return;
-		onAdd({ title: title.trim(), description: description.trim() });
+		const saved = onAdd({ title: title.trim(), description: description.trim() });
+		setSaveFailed(!saved);
+		if (!saved) return;
+		setTitle('');
 		setTitle('');
 		setDescription('');
 	}
@@ -38,7 +42,7 @@ function SpellForm({ onAdd }) {
 					placeholder="Describe the spell..."
 				/>
 			</label>
-
+			{saveFailed && <p role="alert">The spell could not be saved. Please try again.</p>}
 			<Button type="submit">Learn</Button>
 		</form>
 	);

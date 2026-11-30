@@ -6,7 +6,7 @@ export function setSaveError(active) {
 
 export function saveTasks(tasks) {
 	if (saveErrorActive) {
-		throw new Error('Simulated storage failiure');
+		throw new Error('Simulated storage failure');
 	}
 	localStorage.setItem('tasks', JSON.stringify(tasks));
 }

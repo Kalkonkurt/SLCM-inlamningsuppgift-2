@@ -69,7 +69,7 @@ function App() {
 				<div className="base">
 					<section className="left sketchy">
 						<h2>The Index</h2>
-						<ul>
+						<ul data-testid="index-list">
 							{tasks.map((t) => (
 								<li key={t.id}>
 									<h4>{t.title}</h4>
@@ -77,7 +77,7 @@ function App() {
 							))}
 						</ul>
 						<h3>Mastered Spells ({countCompletedSpells(tasks)})</h3>
-						<ul className="spell-list">
+						<ul className="spell-list" data-testid="mastered-list">
 							{tasks
 								.filter((t) => t.status === STATUS_DONE)
 								.map((t) => (
@@ -96,7 +96,7 @@ function App() {
 						</ul>
 
 						<h3>Spells in progress</h3>
-						<ul className="spell-list">
+						<ul className="spell-list" data-testid="in-progress-list">
 							{tasks
 								.filter((t) => t.status === STATUS_IN_PROGRESS)
 								.map((t) => (
